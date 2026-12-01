@@ -400,3 +400,57 @@ def test_audited_lead_gets_audit_offer_examples_when_audit_offer_is_on(monkeypat
     drafter.draft_lead(_audited(), _outreach(first_offer="audit"), _CFG, _market("uae"), examples=EN_FILE,
                        need_cfg=NEED)
     assert "with audit offer" in calls[0]["prompt"].lower()
+
+
+# --- niche sender_line (v2 outreach step 1) ----------------------------------------------
+
+CLAUSE_SR = "sređujem ordinacijama put od Google pretrage do zakazanog termina"
+CLAUSE_EN = "I fix the path from Google search to a booked appointment for clinics"
+
+
+def _niche(**kw):
+    return Niche(name="dental", search_terms=["stomatolog"], phrase="stomatološke ordinacije", **kw)
+
+
+def test_sender_line_accepts_the_niche_clause_and_rejects_the_old_one_and_additions():
+    ok = f"Pozdrav, naišao sam na Vaš profil. Ja sam Kristijan, {CLAUSE_SR}. Kako Vam stižu upiti?"
+    assert validate_message(ok, "Instagram", SR, sender_line=CLAUSE_SR) == []
+    old = "Pozdrav, naišao sam na Vaš profil. Ja sam Kristijan, pravim sajtove za lokalne firme. Kako Vam stižu upiti?"
+    assert any("sender line" in p for p in validate_message(old, "Instagram", SR, sender_line=CLAUSE_SR))
+    more = ok.replace("termina.", "termina i online zakazivanje.")
+    assert any("sender line" in p for p in validate_message(more, "Instagram", SR, sender_line=CLAUSE_SR))
+
+
+def test_without_a_niche_clause_behaviour_is_unchanged():
+    old = "Pozdrav, naišao sam na Vaš profil. Ja sam Kristijan, pravim sajtove za lokalne firme. Kako Vam stižu upiti?"
+    assert validate_message(old, "Instagram", SR) == []
+    new = f"Pozdrav, naišao sam na Vaš profil. Ja sam Kristijan, {CLAUSE_SR}. Kako Vam stižu upiti?"
+    assert any("sender line" in p for p in validate_message(new, "Instagram", SR))
+
+
+def test_niche_clause_does_not_touch_the_viber_clause():
+    viber = "Pozdrav, naišao sam na vašu ordinaciju. Ja sam Kristijan, pravim sajtove za lokalne biznise. Da li želite?"
+    assert validate_message(viber, "Viber/Whatsapp", SR, sender_line=CLAUSE_SR) == []
+
+
+def test_en_niche_clause_applies_to_dm_and_connection_note():
+    dm = f"Hi, I came across your profile. I'm Kristijan, {CLAUSE_EN}. How do patients book?"
+    assert validate_message(dm, "Instagram", EN, sender_line=CLAUSE_EN) == []
+    assert any("sender line" in p for p in validate_message(dm, "Instagram", EN))
+    note = f"Hi, I came across your clinic. I'm Kristijan, {CLAUSE_EN}."
+    assert validate_connection_note(note, EN, sender_line=CLAUSE_EN) == []
+
+
+def test_prompt_states_the_clause_and_drops_the_old_example_text():
+    lead = _lead(language="sr", market="serbia", niche_label="stomatološke ordinacije", industry="dental")
+    with_line = drafter.build_prompt(lead, "Instagram", _outreach(), 0, "", niche=_niche(sender_line=CLAUSE_SR))
+    assert f"Ja sam Kristijan, {CLAUSE_SR}" in with_line
+    assert "za ordinacije" not in with_line and "pravim sajtove za lokalne firme" not in with_line
+    plain = drafter.build_prompt(lead, "Instagram", _outreach(), 0, "", niche=_niche())
+    assert "za ordinacije" in plain and "pravim sajtove za lokalne firme" in plain
+
+
+def test_en_prompt_states_the_clause():
+    lead = _lead()
+    p = drafter.build_prompt(lead, "Instagram", _outreach(), 0, "", niche=_niche(sender_line=CLAUSE_EN))
+    assert f"I'm Kristijan, {CLAUSE_EN}" in p and "I build websites" not in p

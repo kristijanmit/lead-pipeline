@@ -16,3 +16,4 @@ accepted_categories:
   - Cosmetic dentist
   - Orthodontist
 question: "kako Vam pacijenti najčešće zakazuju termine?"
+sender_line: "sređujem ordinacijama put od Google pretrage do zakazanog termina"

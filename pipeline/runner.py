@@ -1598,10 +1598,11 @@ def _go_niche() -> Niche:
         phrase = _ask("Draft phrase, plural, in the market language (e.g. stomatološke ordinacije)")
         accepted = _split_list(_ask_optional("Accepted Google categories, comma-separated"))
         question = _ask_optional("Question for this niche")
+        sender_line = _ask_optional("Sender line (the clause after \"Ja sam Kristijan,\", no commas)")
         landing = _ask_optional("Landing URL")
         try:
             return Niche(name=name, search_terms=terms, phrase=phrase, accepted_categories=accepted,
-                         question=question, landing_url=landing).validated()
+                         question=question, landing_url=landing, sender_line=sender_line).validated()
         except ValueError as e:
             print(f"  {e} — let's try again")
 

@@ -34,6 +34,7 @@ BANNED = (
 def prompt_rules(
     lead: Lead, channel: str, outreach: dict, niche: str, question_rule: str, offer: str,
     review_strong: int | None = None,  # unused: no English format cites reviews
+    sender_line: str = "",
 ) -> list[str]:
     place = "page" if channel == "Facebook" else "profile"
     audit = offer == "audit"
@@ -41,13 +42,30 @@ def prompt_rules(
         "[one offer phrased as a question]?\" 2-3 sentences, the offer is always last"
         if audit else "[one question]?\" 2-3 sentences, the question is always last, and only ONE easy question"
     )
+    if sender_line:
+        structure = (
+            f'Structure for a DM: "Hi, I came across your {place} and [concrete praise]. I\'m Kristijan, '
+            f'{sender_line}. ' + closing + '.'
+        )
+        sender_rule = (
+            f'The sender sentence is word for word "I\'m Kristijan, {sender_line}", never add anything to it '
+            '(no "and booking systems", "and automation" or anything else).'
+        )
+        who = sender_line
+    else:
+        structure = (
+            f'Structure for a DM: "Hi, I came across your {place} and [concrete praise]. I\'m Kristijan, I build '
+            'websites for local businesses, so I\'m curious ' + closing + "."
+        )
+        sender_rule = (
+            f'Sender sentence, word for word: "I\'m Kristijan, {SENDER}" (or "{SENDER_CLINIC}" when the niche is a '
+            'clinic). Never add services to it (no "and booking systems", "and automation" or anything else).'
+        )
+        who = SENDER
     rules = [
-        f'Structure for a DM: "Hi, I came across your {place} and [concrete praise]. I\'m Kristijan, I build '
-        'websites for local businesses, so I\'m curious ' + closing + ".",
+        structure,
         'Greeting: "Hi" for a DM, "Hello" for Email and Call. Never "Dear Sir/Madam", "Hope you\'re well" or '
-        '"I hope this finds you well". Personal voice ("I\'m Kristijan"), never "we at ONIX". Sender sentence, '
-        f'word for word: "I\'m Kristijan, {SENDER}" (or "{SENDER_CLINIC}" when the niche is a clinic). Never '
-        'add services to it (no "and booking systems", "and automation" or anything else).',
+        '"I hope this finds you well". Personal voice ("I\'m Kristijan"), never "we at ONIX". ' + sender_rule,
         "Tone: natural, spoken, warm, modest, curious. Not an ad, not a template. The question sounds like "
         "genuine interest. No emoji, no exclamation marks, no superlatives, no sales phrases, no price, "
         "no offer of services" + (" other than the one audit offer." if audit else ".")
@@ -69,14 +87,14 @@ def prompt_rules(
     ]
     if channel == "Email":
         rules.append(
-            'Format: first line "Subject: <short, specific>", blank line, then "Hello, this is Kristijan, I build '
-            'websites for local businesses..." with the one praise point and the question, body of 70-110 words, '
+            'Format: first line "Subject: <short, specific>", blank line, then "Hello, this is Kristijan, '
+            f'{who}..." with the one praise point and the question, body of 70-110 words, '
             'a one-line opt-out ("If this isn\'t relevant, just let me know and I won\'t write again."), then the '
             f'signature "{outreach["signature"]}" as the last line.'
         )
     elif channel == "Call":
         rules.append(
-            'Format: a short call script: "Hello, this is Kristijan, I build websites for local businesses. '
+            f'Format: a short call script: "Hello, this is Kristijan, {who}. '
             'I came across [business], do you have a minute for one quick question about how new clients find you?"'
         )
     elif channel == "Facebook":

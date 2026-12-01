@@ -58,7 +58,7 @@ class Rules:
     sender_lines: dict[str, tuple[str, ...]] = field(default_factory=dict)
     max_questions: int | None = None  # None = not checked
     no_links: bool = False  # reject URLs/domains (Email's signature line is exempt)
-    # (lead, channel, outreach, niche_phrase, question_rule, offer) -> list of prompt rules
+    # (lead, channel, outreach, niche_phrase, question_rule, offer, review_strong=, sender_line=) -> rules
     prompt_rules: Callable[..., list[str]] = field(default=lambda *a: [])
     connection_note_rule: str = ""
     plain_praise: str = ""
@@ -66,7 +66,11 @@ class Rules:
     def greeting(self, channel: str) -> str:
         return self.greetings.get(channel, self.greetings[""])
 
-    def sender(self, channel: str) -> tuple[str, ...]:
+    def sender(self, channel: str, override: str = "") -> tuple[str, ...]:
+        """Approved sender clauses. A niche's `override` replaces the default ("" key) only:
+        a channel with its own entry (Serbian Viber) keeps it."""
+        if override.strip() and channel not in self.sender_lines:
+            return (override.strip(),)
         return self.sender_lines.get(channel, self.sender_lines.get("", ()))
 
 
@@ -87,8 +91,8 @@ def _banned_problems(text: str, channel: str, rules: Rules, reviews_ok: bool = T
     return problems
 
 
-def _sender_problems(text: str, channel: str, rules: Rules) -> list[str]:
-    approved = rules.sender(channel)
+def _sender_problems(text: str, channel: str, rules: Rules, sender_line: str = "") -> list[str]:
+    approved = rules.sender(channel, sender_line)
     if not approved:
         return []
     for clause in _SENDER_RE.findall(text):
@@ -98,7 +102,9 @@ def _sender_problems(text: str, channel: str, rules: Rules) -> list[str]:
     return []
 
 
-def _common_problems(text: str, channel: str, rules: Rules, limit: int, reviews_ok: bool = True) -> list[str]:
+def _common_problems(
+    text: str, channel: str, rules: Rules, limit: int, reviews_ok: bool = True, sender_line: str = ""
+) -> list[str]:
     problems = []
     if len(text) >= limit:
         problems.append(f"message is {len(text)} chars, limit is {limit - 1}")
@@ -110,20 +116,22 @@ def _common_problems(text: str, channel: str, rules: Rules, limit: int, reviews_
         problems.append("contains an emoji")
     if _SLOT_RE.search(text):
         problems.append("contains a {slot} from the examples; write real text")
-    return problems + _banned_problems(text, channel, rules, reviews_ok) + _sender_problems(text, channel, rules)
+    return problems + _banned_problems(text, channel, rules, reviews_ok) + _sender_problems(text, channel, rules, sender_line)
 
 
 def validate_message(
-    message: str, channel: str, rules: Rules, allow_link: bool = False, reviews_ok: bool = True
+    message: str, channel: str, rules: Rules, allow_link: bool = False, reviews_ok: bool = True,
+    sender_line: str = "",
 ) -> list[str]:
     """Deterministic re-check of the rules a model can silently break. For LinkedIn this
     is the after-accept message; the connection note goes through validate_connection_note.
     reviews_ok=False (fewer reviews than the market's review_strong) removes the review
-    claims a channel's format otherwise allows (Serbian Viber "dosta ocena")."""
+    claims a channel's format otherwise allows (Serbian Viber "dosta ocena").
+    sender_line is the niche's approved sender clause (replaces the rule set's default)."""
     text = message.strip()
     if not text:
         return ["message is empty"]
-    problems = _common_problems(text, channel, rules, MAX_CHARS, reviews_ok)
+    problems = _common_problems(text, channel, rules, MAX_CHARS, reviews_ok, sender_line)
     low = text.lower()
     body = low
     if channel == "Email" and low.startswith("subject:"):
@@ -149,12 +157,12 @@ def validate_message(
     return problems
 
 
-def validate_connection_note(note: str, rules: Rules) -> list[str]:
+def validate_connection_note(note: str, rules: Rules, sender_line: str = "") -> list[str]:
     """LinkedIn connection note: short, greeting first, no pitch; a question is optional."""
     text = note.strip()
     if not text:
         return ["connection note is empty"]
-    problems = _common_problems(text, "LinkedIn", rules, CONNECTION_NOTE_MAX + 1)
+    problems = _common_problems(text, "LinkedIn", rules, CONNECTION_NOTE_MAX + 1, sender_line=sender_line)
     greeting = rules.greeting("LinkedIn")
     if not text.lower().startswith(greeting.lower()):
         problems.append(f"must start with {greeting!r}")

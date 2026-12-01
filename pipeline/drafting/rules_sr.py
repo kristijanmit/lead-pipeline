@@ -104,7 +104,7 @@ def _viber_rules(lead: Lead, niche: str, review_strong: int | None = None) -> li
 
 def prompt_rules(
     lead: Lead, channel: str, outreach: dict, niche: str, question_rule: str, offer: str,
-    review_strong: int | None = None,
+    review_strong: int | None = None, sender_line: str = "",
 ) -> list[str]:
     if channel == VIBER:
         return _viber_rules(lead, niche, review_strong)  # its own format: own closing offer and link line
@@ -116,10 +116,26 @@ def prompt_rules(
         "[one offer phrased as a question]?\" 2-3 sentences, the offer is always last"
         if audit else "[one question]?\" 2-3 sentences, the question is always last, and only ONE easy question"
     )
+    if sender_line:  # the niche's own clause: a statement, then the question as its own sentence
+        structure = (
+            "Structure for a DM: \"Pozdrav, naišao sam na Vaš " + place + " i [concrete praise]. Ja sam Kristijan, "
+            + sender_line + ". " + closing + "."
+        )
+        sender_rule = (
+            f'The sender sentence is word for word "Ja sam Kristijan, {sender_line}", never add anything to it '
+            "(no extra services, no \"online zakazivanje\")."
+        )
+        who = sender_line
+    else:
+        structure = (
+            "Structure for a DM: \"Pozdrav, naišao sam na Vaš " + place + " i [concrete praise]. Ja sam Kristijan, "
+            "pravim sajtove za lokalne firme, pa me zanima " + closing + "."
+        )
+        sender_rule = _SENDER_RULE.format(line=SENDER) + ' Never "pravim i unapređujem".'
+        who = SENDER
     rules = [
-        "Structure for a DM: \"Pozdrav, naišao sam na Vaš " + place + " i [concrete praise]. Ja sam Kristijan, "
-        "pravim sajtove za lokalne firme, pa me zanima " + closing + ".",
-        f'Greeting: "{greeting}". ' + _SENDER_RULE.format(line=SENDER) + ' Never "pravim i unapređujem".',
+        structure,
+        f'Greeting: "{greeting}". ' + sender_rule,
         "Tone: natural, spoken, warm, modest, curious. Not an ad, not a template. The question sounds like "
         "genuine interest. No emoji, no exclamation marks, no superlatives, no sales phrases, no price, "
         "no offer of services" + (" other than the one audit offer." if audit else "."),
@@ -143,13 +159,13 @@ def prompt_rules(
     if channel == "Email":
         rules.append(
             'Format: first line "Subject: <short, specific>", blank line, then "Dobar dan, ovde Kristijan, '
-            'pravim sajtove za lokalne firme..." with the one praise point and the question, body of 70-110 '
+            f'{who}..." with the one praise point and the question, body of 70-110 '
             'words, a one-line opt-out ("Ako Vam ovo nije od interesa, slobodno mi recite i neću Vam više '
             f'pisati."), then the signature "{outreach["signature"]}".'
         )
     elif channel == "Call":
         rules.append(
-            'Format: a short call script: "Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. '
+            f'Format: a short call script: "Dobar dan, ovde Kristijan, {who}. '
             'Video sam [firma], imate li minut za jedno kratko pitanje o tome kako Vam stižu novi klijenti?"'
         )
     elif channel == "Facebook":

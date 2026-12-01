@@ -125,3 +125,21 @@ def test_auto_draft_min_tier_defaults_to_b_and_is_validated(tmp_path):
     assert _config(tmp_path, "")["outreach"]["auto_draft_min_tier"] == "B"
     with pytest.raises(ConfigError, match="auto_draft_min_tier must be A, B or C"):
         _config(tmp_path, "outreach:\n  auto_draft_min_tier: D\n")
+
+
+# --- sender_line ---------------------------------------------------------------------
+
+def test_niche_sender_line_defaults_empty_and_round_trips():
+    assert Niche.from_dict(NICHE).sender_line == ""
+    niche = Niche.from_dict({**NICHE, "sender_line": "sređujem ordinacijama put"})
+    assert Niche.from_dict(niche.to_dict()).sender_line == "sređujem ordinacijama put"
+
+
+def test_niche_sender_line_must_be_a_string():
+    with pytest.raises(ValueError, match="sender_line must be a string"):
+        Niche.from_dict({**NICHE, "sender_line": 5})
+
+
+def test_old_manifest_niche_without_sender_line_loads():
+    data = {k: v for k, v in Niche.from_dict(NICHE).to_dict().items() if k != "sender_line"}
+    assert Niche.from_dict(data).sender_line == ""
