@@ -4,6 +4,8 @@
 # A lead whose Maps category is not on this list is gated out as a niche mismatch.
 # Beauty salons are left out on purpose; check the --limit 5 test run and add a category
 # here if real aesthetic clinics show up as "niche mismatch" in Score Reasons.
+# question: the one question every first message ends with (either/or booking form, easier to answer).
+# sender_line: the whole clause after "Ja sam Kristijan," (no commas); the validator rejects anything else.
 name: aesthetic
 search_terms:
   - estetska medicina

@@ -2,6 +2,8 @@
 # Campaign naming (from Dec 22): sr-dental-wN.
 # accepted_categories are Google Maps categories in English (markets use maps_language: en).
 # A lead whose Maps category is not on this list is gated out as a niche mismatch.
+# question: the one question every first message ends with (either/or booking form, easier to answer).
+# sender_line: the whole clause after "Ja sam Kristijan," (no commas); the validator rejects anything else.
 name: dental
 search_terms:
   - stomatolog

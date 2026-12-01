@@ -482,3 +482,10 @@ def test_sr_link_rejected_except_on_viber_and_email_signature():
     email = ("Subject: Pitanje\n\nDobar dan, ovde Kristijan. Kako Vam stižu upiti?\n\n"
              "Ako Vam ovo nije od interesa, slobodno mi recite.\n\nKristijan, ONIX Web Lab, onixweblab.com")
     assert validate_message(email, "Email", SR) == []
+
+
+def test_shipped_config_yaml_loads_with_the_outreach_block():
+    config = load_config(ROOT / "config.yaml")
+    assert config["outreach"]["first_offer"] == "question"
+    assert config["outreach"]["auto_draft_min_tier"] == "B"
+    assert config["outreach"]["auto_draft"] is True  # the other keys keep their defaults

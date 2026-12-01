@@ -94,6 +94,11 @@ score_report:
 # Phase 4 — Notion sync. The integration token and database id are secrets
 # and live in the gitignored .env as NOTION_TOKEN / NOTION_DATABASE_ID (see
 # README setup), never here.
+# Outreach copy settings (docs/OUTREACH.md); the other keys keep their defaults (pipeline/config.py).
+outreach:
+  first_offer: question      # question | audit (one-page note offer, Instagram only)
+  auto_draft_min_tier: B     # lowest Notion Tier drafting picks up (A / B / C)
+
 notion:
   database_id: ""      # set via NOTION_DATABASE_ID in .env
   api_version: "2022-06-28"

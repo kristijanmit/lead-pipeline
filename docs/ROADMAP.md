@@ -10,7 +10,7 @@ schema). Each phase below notes where it naturally lands in that structure —
 this isn't a separate refactor to schedule, it's what "doing the phase
 properly" means in practice.
 
-## Status at a glance (updated 2026-11-27)
+## Status at a glance (updated 2026-12-01)
 
 **v2 in progress** (plan in `docs/plan/v2/`, build order in `strategy_gaps.md` §E)
 - Step 1 done: market presets (`markets:` serbia, uae) and niche-on-go. Every run picks a market and creates its
@@ -116,6 +116,14 @@ properly" means in practice.
   was contacted within `notion.legacy_recontact_days` (90); otherwise sync creates a new page (Campaign = the new
   niche, `Notes` = `legacy-v1: <old page url>`). Duplicates are blocked only across non-legacy campaigns
   (docs/ARCHITECTURE.md §9). `data/rejected_domains.json` is unchanged (its one entry is a niche-independent gate).
+- Outreach drafting v2 (branch `outreach-drafting-v2`): niche `sender_line` (replaces the sender clause in the prompt
+  and validator; Serbian Viber keeps its own; `go` asks for it; `niches/dental-uae.yaml` added); either/or booking
+  questions for dental / aesthetic; Serbian validator now rejects 2+ questions, lowercase Vi forms and links (Viber
+  exempt where its format needs them); the plain praise line is replaced by a reason-for-writing opener, and the
+  praise rule is stated once per prompt (`Rules.plain_praise` removed); examples files rewritten around the clause
+  with a regression (`tests/test_examples_match_rules.py`) that validates every clinic example; `config.yaml` has an
+  `outreach:` block (`first_offer: question`, `auto_draft_min_tier: B`). Open: `draft-notion --dry-run --limit 3` on a
+  dental page and read the drafts.
 - Next: step 11 (go-live gate, not code). Cleanup of the v3 score fields is now schema 15.
 
 **Done**
