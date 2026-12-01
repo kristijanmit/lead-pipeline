@@ -745,7 +745,7 @@ def cmd_audit_report(args: argparse.Namespace) -> int:
             print("  warning: the run's manifest has no enrich date; the reports show today's date", file=sys.stderr)
         elif (now - audited_at).days > AUDIT_STALE_DAYS:
             print(
-                f"  warning: the audit data is {(now - audited_at).days} days old (from {audited_at.date()}); "
+                f"  warning: the audit data is {(now - audited_at).days} days old (from {audited_at.astimezone().date()}); "
                 "add --rescan for a fresh audit",
                 file=sys.stderr,
             )
@@ -769,13 +769,13 @@ def cmd_audit_report(args: argparse.Namespace) -> int:
             kept += 1
             print(f"  kept {md_path.name} (hand edits safe; --force to rebuild), HTML re-rendered")
             continue
-        checked = (audited_at or now).date()
+        checked = (audited_at or now).astimezone().date()  # local date, like run_id
         if enricher and lead.domain and not is_social_domain(lead.domain):
             if rescanned and delay_s:
                 time.sleep(delay_s)  # shared courtesy between sites (ARCHITECTURE §11)
             lead = apply_audit(lead, enricher.audit(lead.domain))
             rescanned += 1
-            checked = now.date()
+            checked = now.astimezone().date()  # local date, like run_id
         reason = skip_reason(lead)
         found = [] if reason else findings(lead, need_cfg, checked.year, overrides)
         if not reason and not found:
