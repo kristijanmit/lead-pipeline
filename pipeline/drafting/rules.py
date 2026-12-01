@@ -58,6 +58,11 @@ class Rules:
     sender_lines: dict[str, tuple[str, ...]] = field(default_factory=dict)
     max_questions: int | None = None  # None = not checked
     no_links: bool = False  # reject URLs/domains (Email's signature line is exempt)
+    link_allowed_channels: tuple[str, ...] = ()  # channels whose format carries a link line (sr Viber)
+    # case-sensitive regex for forms that must be capitalized (sr "vaš", "vam"); "" = not checked
+    vi_re: str = ""
+    vi_problem: str = ""
+    vi_exempt: tuple[str, ...] = ()  # channels written in lowercase "vaš", "vam" (sr Viber)
     # (lead, channel, outreach, niche_phrase, question_rule, offer, review_strong=, sender_line=) -> rules
     prompt_rules: Callable[..., list[str]] = field(default=lambda *a: [])
     connection_note_rule: str = ""
@@ -116,6 +121,8 @@ def _common_problems(
         problems.append("contains an emoji")
     if _SLOT_RE.search(text):
         problems.append("contains a {slot} from the examples; write real text")
+    if rules.vi_re and channel not in rules.vi_exempt and re.search(rules.vi_re, text):
+        problems.append(rules.vi_problem)
     return problems + _banned_problems(text, channel, rules, reviews_ok) + _sender_problems(text, channel, rules, sender_line)
 
 
@@ -144,7 +151,7 @@ def validate_message(
         problems.append("must contain one question")
     if rules.max_questions is not None and questions > rules.max_questions:
         problems.append(f"contains {questions} questions, only {rules.max_questions} allowed")
-    if rules.no_links and not allow_link:
+    if rules.no_links and not allow_link and channel not in rules.link_allowed_channels:
         checked = text
         if channel == "Email":  # the signature (last line) carries the studio domain
             checked = text.rstrip().rpartition("\n")[0]

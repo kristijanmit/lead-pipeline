@@ -186,6 +186,13 @@ RULES = Rules(
     rating_allowed=(VIBER,),
     review_labels=("recenzij",),
     sender_lines={"": (SENDER,), VIBER: (SENDER_VIBER,)},
+    max_questions=1,
+    no_links=True,
+    link_allowed_channels=(VIBER,),  # the Viber format ends with the niche link line
+    # lowercase forms only; the capitalized Vaš / Vam / Vas never match (case-sensitive)
+    vi_re=r"\b(?:vaš|vaša|vaše|vašu|vašem|vašeg|vaši|vaših|vam|vas)\b",
+    vi_problem="use capitalized Vi forms (Vaš, Vam, Vas)",
+    vi_exempt=(VIBER,),
     prompt_rules=prompt_rules,
     connection_note_rule=(
         'Connection note: one or two sentences, max 300 characters, starts with "Pozdrav", says where you '

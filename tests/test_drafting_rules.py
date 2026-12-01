@@ -105,7 +105,7 @@ def test_connection_note_limit_and_no_question_needed():
 
 def test_sr_rules_unchanged_by_the_split():
     assert validate_message("Pozdrav. Kako Vam stižu upiti?", "Instagram", SR) == []
-    assert SR.max_questions is None and not SR.no_links  # the Viber format keeps two questions and a link line
+    assert SR.max_questions == 1 and SR.no_links and SR.link_allowed_channels == ("Viber/Whatsapp",)
 
 
 # --- examples selection on the real files ------------------------------------------
@@ -454,3 +454,31 @@ def test_en_prompt_states_the_clause():
     lead = _lead()
     p = drafter.build_prompt(lead, "Instagram", _outreach(), 0, "", niche=_niche(sender_line=CLAUSE_EN))
     assert f"I'm Kristijan, {CLAUSE_EN}" in p and "I build websites" not in p
+
+
+# --- Serbian validator gaps (v2 outreach step 3) ----------------------------------------------
+
+def test_sr_rejects_two_questions():
+    two = "Pozdrav, naišao sam na Vaš profil. Kako Vam stižu upiti? Da li Vas pronalaze preko Google-a?"
+    assert any("2 questions" in p for p in validate_message(two, "Instagram", SR))
+
+
+def test_sr_lowercase_vi_forms_rejected_except_on_viber():
+    low = "Pozdrav, naišao sam na vaš profil. Kako vam stižu upiti?"
+    problems = validate_message(low, "Instagram", SR)
+    assert any("capitalized Vi forms" in p for p in problems)
+    assert validate_message(low, "Facebook", SR) != [] and validate_connection_note("Pozdrav, vaš profil.", SR)
+    viber = "Pozdrav, naišao sam na vašu ordinaciju. Ja sam Kristijan, pravim sajtove za lokalne biznise. Da li želite?"
+    assert not any("capitalized" in p for p in validate_message(viber, "Viber/Whatsapp", SR))
+    assert validate_message("Pozdrav, Vaš profil je lep. Kako Vam stižu upiti?", "Instagram", SR) == []
+
+
+def test_sr_link_rejected_except_on_viber_and_email_signature():
+    msg = "Pozdrav, naišao sam na Vaš profil. Kako Vam stižu upiti? onixweblab.com"
+    assert any("link" in p for p in validate_message(msg, "Instagram", SR))
+    viber = ("Pozdrav, naišao sam na vašu ordinaciju. Ja sam Kristijan, pravim sajtove za lokalne biznise. "
+             "Da li želite besplatan primer?\n\nonixweblab.com/solutions/dental")
+    assert not any("link" in p for p in validate_message(viber, "Viber/Whatsapp", SR))
+    email = ("Subject: Pitanje\n\nDobar dan, ovde Kristijan. Kako Vam stižu upiti?\n\n"
+             "Ako Vam ovo nije od interesa, slobodno mi recite.\n\nKristijan, ONIX Web Lab, onixweblab.com")
+    assert validate_message(email, "Email", SR) == []
