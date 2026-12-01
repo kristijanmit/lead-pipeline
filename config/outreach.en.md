@@ -65,8 +65,8 @@ Hi {first_name}, thanks for connecting. I'm Kristijan, I build websites for clin
 Hi {first_name}, thanks for connecting. I'm Kristijan, I build websites for local businesses, and I like how {business_name} presents its work. I'm curious how most new clients find you today?
 
 ## Email
-<!-- Format from the drafter: Subject line, blank line, 70-110 words, opt-out line, signature. UAE: email is
-follow-up only, so these are used when Email is the top reachable channel in a market that allows it as first touch. -->
+<!-- Format from the drafter: Subject line, blank line, 70-110 words, opt-out line, signature. After a reply only:
+never a first touch in the UAE (`first_touch_excluded`). -->
 
 ### clinic | dental | dentist | aesthetic | dermatology | medspa | ordinacija | stomatolog
 Subject: Quick question about appointment booking
@@ -94,6 +94,7 @@ Hi, it's Kristijan from ONIX Web Lab, we spoke on Instagram. As promised, here's
 Hi, it's Kristijan, following up on our LinkedIn chat. I've put together the one-page note for {clinic_name}, shall I send it here or by email?
 
 ## Call
+<!-- After a reply only: never a first touch in the UAE (`first_touch_excluded`). -->
 Hello, this is Kristijan, I build websites for local businesses. I came across {business_name}, do you have a minute for one quick question about how new clients find you?
 
 Hello, this is Kristijan, I build websites for clinics. I came across {clinic_name}, do you have a minute for one quick question about how patients book appointments with you?

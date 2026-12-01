@@ -94,6 +94,7 @@ Pozdrav, naišao sam na Vašu stranicu i vidim da redovno delite savete o nezi z
 Pozdrav, naišao sam na Vašu stranicu i sviđa mi se kako radite. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima da li Vas klijenti pronalaze i preko Google-a, ili uglavnom stižu preko preporuke? Ako ovo čita neko iz tima, molim Vas da prosledite poruku vlasniku.
 
 ## Viber/Whatsapp
+<!-- After a reply only: never a first touch in Serbia (`first_touch_excluded`). -->
 
 Own format, not the Instagram one: it opens with where you found them (Google Maps), names the benefit, offers a free
 example of their site and links the niche page. `[a | b]` means pick the option that fits the business. Use a link only
@@ -134,6 +135,7 @@ Da li želite da vam pošaljem primer vašeg sajta besplatno?
 Ovde možete pogledati neke od primera za auto industriju: https://onixweblab.com/solutions/automotive
 
 ## Viber/Whatsapp (redesign)
+<!-- After a reply only: never a first touch in Serbia (`first_touch_excluded`). -->
 
 For leads that already have a website (lead type redesign). Opens with finding their site while searching in their
 city, then pitches a new look and offers a free example. `[a | b]` means pick the option that fits; `[grad]` is the
@@ -174,6 +176,7 @@ Da li želite da vam pokažem besplatan primer kako bi izgledao novi sajt?
 Ovde možete pogledati neke od primera za građevinsku industriju: onixweblab.com/solutions/construction
 
 ## Email
+<!-- After a reply only: never a first touch in Serbia (`first_touch_excluded`). -->
 <!-- NEW. Format from the drafter: Subject line, blank line, 70-110 words, opt-out line, signature. -->
 
 ### ordinacija | stomatolog | stomatološka | zubar | klinika | estetska | dermatolog | dental | clinic

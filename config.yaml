@@ -23,8 +23,8 @@ markets:
     dial_code: "+381"
     mobile_prefixes: ["+3816"]
     language: sr              # drafting rules (pipeline/drafting/rules_sr.py) + examples (config/outreach.sr.md)
-    channels: [Instagram, Facebook, Viber/Whatsapp, Email, Call]
-    first_touch_excluded: []
+    channels: [Instagram, Facebook, Call, Viber/Whatsapp, Email]
+    first_touch_excluded: [Viber/Whatsapp, Email]
     review_strong: 50
     currency: EUR
     maps_language: en
@@ -35,7 +35,7 @@ markets:
     mobile_prefixes: ["+9715"]
     language: en              # rules_en.py + config/outreach.en.md
     channels: [Instagram, Facebook, LinkedIn, Email, Call, WhatsApp]
-    first_touch_excluded: [WhatsApp]   # only after a reply
+    first_touch_excluded: [Email, WhatsApp, Call]
     review_strong: 100
     currency: AED
     maps_language: en

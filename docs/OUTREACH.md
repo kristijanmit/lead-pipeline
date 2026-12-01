@@ -85,8 +85,9 @@ The lead's market (config.yaml `markets:`) decides the order, what counts as a m
 channels are never a first touch. `best_channel(lead, market)` returns the first usable channel in
 `market.channels` that isn't in `first_touch_excluded`; `usable_channels` lists them all, excluded ones too.
 
-- Serbia: Instagram > Facebook > Viber/Whatsapp (mobile `+3816…`) > Email > Call.
-- UAE: Instagram > Facebook > LinkedIn > Email > Call. WhatsApp (mobile `+9715…`) is listed but never
+- Serbia: Instagram > Facebook > Call. Viber/Whatsapp (mobile `+3816…`) and Email are listed but never
+  suggested for a first touch.
+- UAE: Instagram > Facebook > LinkedIn. Email, Call and WhatsApp (mobile `+9715…`) are listed but never
   suggested for a first touch.
 
 Phones are normalized with the market's dialing code first (`050…` in the UAE → `+97150…`, `00…` →
