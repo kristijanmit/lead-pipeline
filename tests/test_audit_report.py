@@ -221,7 +221,8 @@ def test_cli_warns_when_the_audit_is_older_than_14_days(tmp_path, monkeypatch, c
     run_dir = _make_run(tmp_path, monkeypatch, [_scored(domain="bad.rs", https=False)], enriched_at=old)
     main(["audit-report", "--run", "r1"])
     assert "20 days old" in capsys.readouterr().err
-    assert f"provereno {old.day}. {old.month}. {old.year}." in (run_dir / "reports" / "bad.rs.md").read_text()
+    stamped = old.astimezone()  # the report shows the local date, like run_id
+    assert f"provereno {stamped.day}. {stamped.month}. {stamped.year}." in (run_dir / "reports" / "bad.rs.md").read_text()
 
 
 def test_cli_domain_selects_one_lead_and_reports_why_it_was_skipped(tmp_path, monkeypatch, capsys):

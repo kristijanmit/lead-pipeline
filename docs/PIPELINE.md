@@ -133,7 +133,7 @@ No human gate: drafting runs right after sync in `run` / `batch` / `go` (script_
 - **Channel** (`pipeline/channels.py`, pure): the market's order and first-touch exclusions. No usable contact →
   no draft (`no_contact_data`).
 - **Message** (`drafting/drafter.py`, one `claude -p` call, `draft.model`, ~1k tokens): the market language's
-  rule set; praise from SM Audit → `profile_facts` → the plain line; one easy question last. Voice examples from
+  rule set; praise from SM Audit → `profile_facts` → a reason-for-writing opener (no generic compliment); one easy question last. Voice examples from
   `config/outreach.{language}.md`, filtered to the lead's channel and niche.
 - **Validate** (`validate_message`): one retry with the problem named, then Status `Draft failed` + reason in
   `Draft Notes`.

@@ -225,19 +225,12 @@ def build_prompt(
     rules_list = rules.prompt_rules(
         lead, channel, outreach, phrase, _question_rule(channel, phrase, niche, offer), offer,
         review_strong=market.review_strong if market else None,
+        sender_line=niche.sender_line if niche else "",
     )
-    if lead.sm_audit:
-        rules_list.append(
-            "The operator's note is first-hand and trusted: base the praise on it, and do not mention "
-            "that a note or audit exists."
-        )
-    else:
-        rules_list.append(
-            "There is no operator's note: take the one praise point from the profile facts (pick the most "
-            "concrete one: a service, a specialty, a description in their own words) and name that fact in "
-            f'verify_note. If no fact gives anything concrete, use the plain "{rules.plain_praise}" and put '
-            f'"{NO_DETAIL_NOTE}" in verify_note. Never invent a detail the facts do not state.'
-        )
+    # the praise / reason-for-writing rule is stated once, by the language's rule set; Viber has its own
+    # format and rules, only the verify_note marker is added here
+    if channel == "Viber/Whatsapp" and not lead.sm_audit:
+        rules_list.append(f'If you fall back to the plain wording from the references, put "{NO_DETAIL_NOTE}" in verify_note.')
     link = (niche.landing_url if niche and niche.landing_url else "") or outreach["site_link"]
     if channel == "Viber/Whatsapp":
         pass  # the Viber rules already say which link, if any, to use
@@ -256,6 +249,11 @@ def build_prompt(
     facts = "\n".join(f"  - {f}" for f in profile_facts_for(lead)) or "  none"
     if channel == "LinkedIn":
         rules_list.append(rules.connection_note_rule)
+        if niche and niche.sender_line:
+            rules_list.append(
+                f'In the connection note, say what you do with the sender line, word for word: "{niche.sender_line}"; '
+                "do not say you build websites."
+            )
         outputs = (
             "Return `connection_note` (the LinkedIn connection request note, max 300 characters), `message` "
             "(the first message after they accept) and `verify_note`"
@@ -342,13 +340,16 @@ def reviews_ok(lead: Lead, market: Market) -> bool:
     return (lead.review_count or 0) >= market.review_strong
 
 
-def _problems(raw: dict, channel: str, rules: Rules, outreach: dict, cite_reviews: bool) -> list[str]:
+def _problems(
+    raw: dict, channel: str, rules: Rules, outreach: dict, cite_reviews: bool, sender_line: str = ""
+) -> list[str]:
     problems = validate_message(
         str(raw.get("message", "")), channel, rules,
         allow_link=bool(outreach.get("link_in_first_message")), reviews_ok=cite_reviews,
+        sender_line=sender_line,
     )
     if channel == "LinkedIn":
-        problems += validate_connection_note(str(raw.get("connection_note", "")), rules)
+        problems += validate_connection_note(str(raw.get("connection_note", "")), rules, sender_line)
     return problems
 
 
@@ -389,14 +390,15 @@ def draft_lead(
         lead, channel, outreach, variant, selected, rules=rules, niche=niche, market=market, need_cfg=need_cfg,
     )
     cite_reviews = reviews_ok(lead, market)
+    sender_line = niche.sender_line if niche else ""
     call = {"system": rules.system, "schema": _LINKEDIN_SCHEMA if channel == "LinkedIn" else _SCHEMA}
     try:
         raw = _call_claude(prompt, draft_cfg["model"], draft_cfg["timeout_s"], **call)
-        problems = _problems(raw, channel, rules, outreach, cite_reviews)
+        problems = _problems(raw, channel, rules, outreach, cite_reviews, sender_line)
         if problems:  # one retry with the violation named
             retry = prompt + "\n\nYour previous attempt was rejected: " + "; ".join(problems) + ". Fix it."
             raw = _call_claude(retry, draft_cfg["model"], draft_cfg["timeout_s"], **call)
-            problems = _problems(raw, channel, rules, outreach, cite_reviews)
+            problems = _problems(raw, channel, rules, outreach, cite_reviews, sender_line)
     except DraftBudgetError:
         raise
     except Exception as e:

@@ -4,6 +4,7 @@ page updates, retry-on-rule-violation, failure degradation and credit-out are
 under test."""
 
 import argparse
+from dataclasses import replace
 import json
 
 import pytest
@@ -432,15 +433,30 @@ def test_prompt_without_sm_audit_uses_profile_facts():
     assert "first-hand" not in p
 
 
-def test_prompt_with_no_facts_has_the_plain_praise_rule():
+def test_prompt_with_no_facts_opens_with_a_reason_for_writing():
     from pipeline.config import DEFAULTS
 
     p = drafter.build_prompt(_lead("Nepoznato", "", lead_type="new_build"), "Instagram", dict(DEFAULTS["outreach"]), 0, "")
     assert "Profile facts" in p and "\n  none\n" in p
-    assert 'use the plain "sviđa mi se kako radite"' in p and '"no concrete detail found" in verify_note' in p
-    en = _lead("Smile", "", market="uae", language="en", lead_type="new_build")
-    assert 'use the plain "I like the way you present your services"' in drafter.build_prompt(
-        en, "Instagram", dict(DEFAULTS["outreach"]), 0, "")
+    assert "naišao sam na Vašu ordinaciju dok sam gledao" in p and "sviđa mi se kako radite" not in p
+    assert '"no concrete detail found" in verify_note' in p
+    en = _lead("Smile", "", market="uae", language="en", lead_type="new_build", location="Dubai")
+    pe = drafter.build_prompt(en, "Instagram", dict(DEFAULTS["outreach"]), 0, "")
+    assert "I came across Smile while looking at" in pe and "in Dubai" in pe
+    assert "I like the way you present your services" not in pe
+    assert '"no concrete detail found" in verify_note' in pe
+
+
+def test_praise_rule_is_stated_once_and_viber_keeps_its_own_format():
+    from pipeline.config import DEFAULTS
+
+    lead = _lead("Nepoznato", "", lead_type="new_build")
+    p = drafter.build_prompt(lead, "Instagram", dict(DEFAULTS["outreach"]), 0, "")
+    assert p.count("There is no operator's note") == 1 and p.count("no concrete detail found") == 1
+    viber = drafter.build_prompt(lead, "Viber/Whatsapp", dict(DEFAULTS["outreach"]), 0, "")
+    assert "There is no operator's note" not in viber and "no concrete detail found" in viber
+    noted = drafter.build_prompt(replace(lead, sm_audit="lepe slike"), "Instagram", dict(DEFAULTS["outreach"]), 0, "")
+    assert "first-hand and trusted" in noted and "There is no operator's note" not in noted
 
 
 def test_prompt_rebuilds_facts_for_leads_enriched_before_v14():

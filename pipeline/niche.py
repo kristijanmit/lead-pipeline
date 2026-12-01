@@ -17,7 +17,7 @@ import yaml
 from pipeline.collectors.osm import resolve_category
 
 _LISTS = ("search_terms", "osm_tags", "accepted_categories")
-_STRINGS = ("name", "phrase", "question", "landing_url")
+_STRINGS = ("name", "phrase", "question", "landing_url", "sender_line")
 
 
 @dataclass
@@ -29,6 +29,9 @@ class Niche:
     accepted_categories: list[str] = field(default_factory=list)  # Google categories; empty = no check
     question: str = ""  # niche question for drafts; empty = generic
     landing_url: str = ""  # used only if links are turned on
+    # the whole clause after "Ja sam Kristijan," / "I'm Kristijan," in the market language, no
+    # commas; empty = the rule set's default sender line (outreach drafts, rules.py validates it)
+    sender_line: str = ""
     # Need item -> points, overriding scoring.need.redesign for this niche (S15),
     # e.g. accommodation {no_booking_or_call: 0}. Keys: scorer.NEED_ITEMS.
     need_overrides: dict[str, int] = field(default_factory=dict)

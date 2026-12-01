@@ -137,8 +137,8 @@ def _go(tmp_path, monkeypatch, answers):
     return seen
 
 
-# mode, market, niche name, search terms, phrase, accepted categories, question, landing URL
-_LEAD_GEN = ["lead gen", "1", "detailing studio", "detailing, poliranje ,", "auto-detailing studije", "", "", ""]
+# mode, market, niche name, search terms, phrase, accepted categories, question, sender line, landing URL
+_LEAD_GEN = ["lead gen", "1", "detailing studio", "detailing, poliranje ,", "auto-detailing studije", "", "", "", ""]
 
 
 def test_go_lead_gen_asks_market_niche_source_location(tmp_path, monkeypatch):
@@ -154,7 +154,7 @@ def test_go_lead_gen_asks_market_niche_source_location(tmp_path, monkeypatch):
 
 
 def test_go_search_terms_default_to_the_niche_name(tmp_path, monkeypatch):
-    answers = ["lead gen", "2", "dental clinic", "", "dental clinics", "Dentist", "", "", "maps", "Dubai", "y"]
+    answers = ["lead gen", "2", "dental clinic", "", "dental clinics", "Dentist", "", "", "", "maps", "Dubai", "y"]
     seen = _go(tmp_path, monkeypatch, answers)
     assert main(["go"]) == 0
     assert seen["market_def"].id == "uae"

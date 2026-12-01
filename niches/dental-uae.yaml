@@ -1,0 +1,17 @@
+# Dental clinics, UAE. Use: run --source maps --market uae --niche-file niches/dental-uae.yaml --location Dubai
+# accepted_categories are Google Maps categories in English (markets use maps_language: en).
+# A lead whose Maps category is not on this list is gated out as a niche mismatch.
+# sender_line: the whole clause after "I'm Kristijan," in every first message (no commas); the validator
+# rejects anything else.
+name: dental
+search_terms:
+  - dentist
+  - dental clinic
+phrase: dental clinics
+accepted_categories:
+  - Dentist
+  - Dental clinic
+  - Cosmetic dentist
+  - Orthodontist
+question: "do most patients book by WhatsApp, by phone, or through your website?"
+sender_line: "I fix the path from Google search to a booked appointment for clinics"

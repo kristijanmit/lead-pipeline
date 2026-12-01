@@ -16,7 +16,7 @@ SYSTEM = (
     "Output only the requested fields."
 )
 
-PLAIN_PRAISE = "sviđa mi se kako radite"
+NO_DETAIL_NOTE = "no concrete detail found"  # verify_note marker; drafter.NO_DETAIL_NOTE is the same text
 
 # (label, regex): substrings as before step 7 ("zvezdic", "recenzij" are stems)
 BANNED = (
@@ -46,6 +46,53 @@ def _reviews_rule(lead: Lead, review_strong: int | None) -> str:
         ' Do NOT mention Google ratings or reviews at all (no "dosta ocena", no "dobre ocene"): there are too few '
         "to cite. Use photos or work from the operator's note or the profile facts for the observation, or leave it out."
     )
+
+# city (lowercase, also unaccented and English spellings) -> locative after "u"; the model gets the
+# form instead of declining the city itself
+LOCATIVE = {
+    "beograd": "Beogradu", "belgrade": "Beogradu", "novi sad": "Novom Sadu", "niš": "Nišu", "nis": "Nišu",
+    "zemun": "Zemunu", "novi beograd": "Novom Beogradu", "zvezdara": "Zvezdari", "vračar": "Vračaru",
+    "vracar": "Vračaru", "kragujevac": "Kragujevcu", "subotica": "Subotici", "šabac": "Šapcu",
+    "sabac": "Šapcu", "čačak": "Čačku", "cacak": "Čačku", "pančevo": "Pančevu", "pancevo": "Pančevu",
+    "kraljevo": "Kraljevu", "zrenjanin": "Zrenjaninu", "smederevo": "Smederevu", "valjevo": "Valjevu",
+}
+
+
+def locative(city: str) -> str:
+    """The locative form of a known city ("Beograd" -> "Beogradu"), "" when it is not in the table.
+    Only the part before a comma counts ("Beograd, Srbija")."""
+    return LOCATIVE.get(city.split(",")[0].strip().lower(), "")
+
+
+def _praise_rule(lead: Lead, niche: str) -> str:
+    """The one praise / reason-for-writing rule for every non-Viber channel."""
+    loc = locative(lead.location or "")
+    if loc:
+        opener = (
+            f'"naišao sam na Vašu ordinaciju dok sam gledao {niche} u {loc}" (adapt the noun to the business: '
+            f"ordinaciju, salon, servis...). Location (locative): {loc}; use exactly this form."
+        )
+    else:
+        city = f" u {lead.location}" if lead.location else " u [grad]"
+        opener = (
+            f'"naišao sam na Vašu ordinaciju dok sam gledao {niche}{city}" (adapt the noun to the business: '
+            "ordinaciju, salon, servis...; decline the city into the locative case; if unsure of the form, "
+            "rephrase without the city)"
+        )
+    if lead.sm_audit:
+        return (
+            "Praise only what the operator's note says. The operator's note is first-hand and trusted: base the "
+            "praise on it, do not mention that a note or audit exists. The operator's own wording sets the "
+            'strength: "dobre slike" stays "dobre". Never invent details.'
+        )
+    return (
+        "There is no operator's note: take the one praise point from the profile facts (pick the most "
+        "concrete one: a service, a specialty, a description in their own words, a slogan) and name that fact in "
+        "verify_note. If no fact gives anything concrete, do NOT use a generic compliment; open with a truthful "
+        f"reason for writing instead: {opener}, and put \"{NO_DETAIL_NOTE}\" in verify_note. Never invent a "
+        "detail the facts do not state."
+    )
+
 
 def _viber_redesign_rules(lead: Lead, reviews: str) -> list[str]:
     """Viber/WhatsApp for a lead that already has a site: found while searching
@@ -102,9 +149,23 @@ def _viber_rules(lead: Lead, niche: str, review_strong: int | None = None) -> li
 
 
 
+def _call_rules(who: str, sender_rule: str, question_rule: str) -> list[str]:
+    """Call script: two lines, the minute-ask and then the niche question, never nested."""
+    return [
+        'Format: a call script of exactly two lines. Line 1: "Dobar dan, ovde Kristijan, ' + who + '. Imate li '
+        'minut za jedno kratko pitanje?" Line 2: "Ako da: " followed by the question. Nothing else: no praise, '
+        "no reason for writing, no business name, no closing.",
+        sender_rule,
+        question_rule + ' Put it after "Ako da:" as one plain question; never nest a question inside another.',
+        'Serbian, Latin script with diacritics. Polite "Vi" form, always capitalized: Vaš, Vam, Vas. No emoji, '
+        "no exclamation marks, no price, no link. Never mention Google ratings or reviews, Lighthouse numbers, "
+        "or that their site is missing or bad.",
+    ]
+
+
 def prompt_rules(
     lead: Lead, channel: str, outreach: dict, niche: str, question_rule: str, offer: str,
-    review_strong: int | None = None,
+    review_strong: int | None = None, sender_line: str = "",
 ) -> list[str]:
     if channel == VIBER:
         return _viber_rules(lead, niche, review_strong)  # its own format: own closing offer and link line
@@ -116,21 +177,35 @@ def prompt_rules(
         "[one offer phrased as a question]?\" 2-3 sentences, the offer is always last"
         if audit else "[one question]?\" 2-3 sentences, the question is always last, and only ONE easy question"
     )
+    if sender_line:  # the niche's own clause: a statement, then the question as its own sentence
+        structure = (
+            "Structure for a DM: \"Pozdrav, naišao sam na Vaš " + place + " i [concrete praise]. Ja sam Kristijan, "
+            + sender_line + ". " + closing + "."
+        )
+        sender_rule = (
+            f'The sender sentence is word for word "Ja sam Kristijan, {sender_line}", never add anything to it '
+            "(no extra services, no \"online zakazivanje\")."
+        )
+        who = sender_line
+    else:
+        structure = (
+            "Structure for a DM: \"Pozdrav, naišao sam na Vaš " + place + " i [concrete praise]. Ja sam Kristijan, "
+            "pravim sajtove za lokalne firme, pa me zanima " + closing + "."
+        )
+        sender_rule = _SENDER_RULE.format(line=SENDER) + ' Never "pravim i unapređujem".'
+        who = SENDER
+    if channel == "Call":
+        return _call_rules(who, sender_rule, question_rule)
     rules = [
-        "Structure for a DM: \"Pozdrav, naišao sam na Vaš " + place + " i [concrete praise]. Ja sam Kristijan, "
-        "pravim sajtove za lokalne firme, pa me zanima " + closing + ".",
-        f'Greeting: "{greeting}". ' + _SENDER_RULE.format(line=SENDER) + ' Never "pravim i unapređujem".',
+        structure,
+        f'Greeting: "{greeting}". ' + sender_rule,
         "Tone: natural, spoken, warm, modest, curious. Not an ad, not a template. The question sounds like "
         "genuine interest. No emoji, no exclamation marks, no superlatives, no sales phrases, no price, "
         "no offer of services" + (" other than the one audit offer." if audit else "."),
         'Serbian, Latin script with diacritics (even if the company name is Cyrillic). Polite "Vi" form, '
         'always capitalized: Vaš, Vam, Vas, Vaši. Avoid "Vam" and "Vas" in the same sentence '
         '("kako Vam novi klijenti najčešće stižu?" or "kako novi klijenti najčešće dolaze do Vas?").',
-        "Praise only what the operator's note (first) or the profile facts say (photos, videos, before/after, experience, a "
-        "concrete service, a slogan). The operator's own wording sets the strength: \"dobre slike\" stays "
-        f'"dobre". If there is no note and nothing concrete, use the plain "{PLAIN_PRAISE}" and put '
-        '"no concrete detail found" in verify_note. If the profile looks weak, praise the service '
-        "from the profile facts or leave the praise out. Never invent details.",
+        _praise_rule(lead, niche),
         "Never mention the Google rating or review count. Never write that you could not find their site or "
         "that they have none; a gap in the website is surfaced only through the question. Never criticize the "
         "design, speed or age of an existing site. Never mention Lighthouse numbers or audit scores.",
@@ -143,14 +218,9 @@ def prompt_rules(
     if channel == "Email":
         rules.append(
             'Format: first line "Subject: <short, specific>", blank line, then "Dobar dan, ovde Kristijan, '
-            'pravim sajtove za lokalne firme..." with the one praise point and the question, body of 70-110 '
+            f'{who}..." with the one praise point and the question, body of 70-110 '
             'words, a one-line opt-out ("Ako Vam ovo nije od interesa, slobodno mi recite i neću Vam više '
             f'pisati."), then the signature "{outreach["signature"]}".'
-        )
-    elif channel == "Call":
-        rules.append(
-            'Format: a short call script: "Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. '
-            'Video sam [firma], imate li minut za jedno kratko pitanje o tome kako Vam stižu novi klijenti?"'
         )
     elif channel == "Facebook":
         rules.append('Facebook posts reach a page admin: after the question add a short line asking to pass the message to the owner if someone else reads it.')
@@ -170,10 +240,18 @@ RULES = Rules(
     rating_allowed=(VIBER,),
     review_labels=("recenzij",),
     sender_lines={"": (SENDER,), VIBER: (SENDER_VIBER,)},
+    max_questions=1,
+    no_links=True,
+    link_allowed_channels=(VIBER,),  # the Viber format ends with the niche link line
+    # lowercase forms only; the capitalized Vaš / Vam / Vas never match (case-sensitive)
+    vi_re=r"\b(?:vaš|vaša|vaše|vašu|vašem|vašeg|vaši|vaših|vam|vas)\b",
+    vi_problem="use capitalized Vi forms (Vaš, Vam, Vas)",
+    vi_exempt=(VIBER,),
+    max_questions_by_channel={"Call": 2},  # "Imate li minut…?" + "Ako da: <question>?"
     prompt_rules=prompt_rules,
     connection_note_rule=(
         'Connection note: one or two sentences, max 300 characters, starts with "Pozdrav", says where you '
-        "found the business and that you make websites for local firms, no pitch, no question needed."
+        "found the business and gives the sender sentence (\"Ja sam Kristijan, <what you do>\"), no pitch, "
+        "no question needed."
     ),
-    plain_praise=PLAIN_PRAISE,
 )

@@ -67,8 +67,14 @@ no row (hand-made, or a cache rebuilt from Notion) is drafted from the page itse
 `Source` = Manual. It does not touch `seen_domains.json` or the run dirs.
 
 ## Praise source (`profile_facts`, §11.3)
-In this order: your `SM Audit` note → `profile_facts` → the plain line ("sviđa mi se kako radite" / "I like the way
-you present your services") with `Draft Notes` "no concrete detail found". Nothing is invented.
+In this order: your `SM Audit` note → `profile_facts` → a truthful reason for writing (below) with `Draft Notes`
+"no concrete detail found". Nothing is invented. The generic compliment ("sviđa mi se kako radite" / "I like the way
+you present your services") is gone.
+
+**Reason-for-writing opener** (no note, no concrete fact): sr "naišao sam na Vašu ordinaciju dok sam gledao {niche
+phrase} u {grad}" (the city in the locative; the prompt says to rephrase without it when unsure), en "I came across
+{business} while looking at {niche phrase} in {city}". The rule is stated once per prompt, by the language's rule set
+(`_praise_rule`); Viber keeps its own format and only adds the "no concrete detail found" marker.
 
 `profile_facts` (schema v14) is built in enrich by `pipeline/enrichers/profile.py` (pure, no extra request) from the
 homepage HTML the contact step already fetched and the Maps fields collect kept, most praise-worthy first: Maps
@@ -108,23 +114,43 @@ second failure goes to `Lead.errors` (prefix `draft: invalid:`) and sets the pag
 
 Common to both languages:
 - **Praise** comes from your note (`SM Audit`) first, then `profile_facts`, and your wording sets the strength.
-  With neither, the plain line is used ("sviđa mi se kako radite" / "I like the way you present your services"),
-  plus `draft_notes` "no concrete detail found". Nothing is invented.
+  With neither, the message opens with the reason for writing (see Praise source) and `draft_notes` says "no
+  concrete detail found". Nothing is invented.
 - **Never**: Google rating, reviews or stars; "you don't have a website" / "couldn't find"; criticism of an
   existing site; Lighthouse numbers; price; a named client; emoji; "!"; an unfilled `{slot}` from the examples.
 - **Exception, friendly warning**: a concrete, checkable problem from your note or the audit notes goes before
   the question, and `draft_notes` says to verify it.
+- **Either/or questions**: the dental / aesthetic niche questions name the choice ("da li Vam pacijenti zakazuju
+  uglavnom telefonom ili i preko poruka?", UAE "do most patients book by WhatsApp, by phone, or through your
+  website?"), which is easier to answer than an open "kako…".
 - **Question** (niche-neutral): the niche's own `question` from `go`, when the run has one (read from the run's
   manifest, also by `draft-notion` for pages with a JSONL row). Otherwise one picked from the examples' Questions
   section and adapted to the business; hand-made pages always use the Questions list.
-- **Sender line**, word for word: sr "pravim sajtove za lokalne firme" (Viber: "…za lokalne biznise"); en "I build
-  websites for local businesses" or "…for clinics". The validator checks the clause after "Ja sam / ovde / I'm /
-  this is Kristijan," and rejects anything added to it (e.g. "i online zakazivanje", "and booking systems").
+- **Sender line**, word for word. A niche can set `sender_line` (niche field, optional, asked in `go`): the whole
+  clause after "Ja sam Kristijan," / "I'm Kristijan," in the market language, no commas. The dental / aesthetic
+  files use sr "sređujem ordinacijama put od Google pretrage do zakazanog termina", `niches/dental-uae.yaml` en "I fix
+  the path from Google search to a booked appointment for clinics". It replaces the default on every channel except
+  Serbian Viber (which keeps "pravim sajtove za lokalne biznise"). Without it: sr "pravim sajtove za lokalne firme",
+  en "I build websites for local businesses" or "…for clinics". The validator checks the clause after "Ja sam / ovde
+  / I'm / this is Kristijan," and rejects anything added to it (e.g. "i online zakazivanje", "and booking systems").
+  The ONIX voice: first person singular ("Ja sam Kristijan" / "I'm Kristijan"), never "we", "tim", "company".
 - **Patient-records platform**: never mentioned. `rules.PLATFORM_TERMS` (patient records, medical records,
   EHR, EMR, karton pacijenta, elektronski karton, medicinska dokumentacija, evidencija pacijenata…) is matched as
   whole words, in both languages and on every channel.
 
-Serbian (`sr`): Latin script with diacritics, capitalized "Vi" form. The DM shape is "Pozdrav, naišao sam na
+**Call** is a two-line script: line 1 "Dobar dan, ovde Kristijan, <sender clause>. Imate li minut za jedno kratko pitanje?"
+(en "Hello, this is Kristijan, <clause>. Do you have a minute for one quick question?"), line 2 "Ako da: <niche question>" (en
+"If yes: …"). No praise, no reason for writing, nothing nested. It is the one channel allowed two questions.
+
+**Locative** (sr): `rules_sr.LOCATIVE` maps known cities (Beograd, Novi Sad, Niš, Zemun, Novi Beograd, Zvezdara, Vračar,
+Kragujevac, Subotica, Šabac, Čačak, Pančevo, Kraljevo, Zrenjanin, Smederevo, Valjevo, also lowercase and "Belgrade") to
+the form after "u"; the prompt gets "Location (locative): Beogradu". An unknown city keeps the "rephrase without the
+city" rule. Serbian Viber still writes the city as stored.
+
+Serbian (`sr`): Latin script with diacritics, capitalized "Vi" form. The validator also rejects: more than one
+question, lowercase vaš / vaša / vaše / vašu / vašem / vašeg / vaši / vaših / vam / vas ("use capitalized Vi forms"),
+and any link or domain (Email's signature line exempt). Viber/Whatsapp is exempt from the last two (its format is
+lowercase and ends with the niche link line); its one-question rule is not exempted, since its examples have one. The DM shape is "Pozdrav, naišao sam na
 Vaš profil (Facebook: stranicu) i [pohvala]. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima
 [jedno pitanje]?". Email and Call open with "Dobar dan". Banned: "bez obaveze", "besplatno", "ove nedelje",
 "lighthouse", "seo", "nisam uspeo/pronašao", "nemate sajt", "unapređujem", "zvezdic…", "recenzij…", "ocen…".
@@ -134,7 +160,7 @@ Vaš profil (Facebook: stranicu) i [pohvala]. Ja sam Kristijan, pravim sajtove z
 prompt says to praise photos or work, or nothing, and the validator rejects any review mention, on Viber too.
 
 English (`en`, UAE): "Hi" for DMs and LinkedIn, "Hello" for Email and Call. Latin script only (no Cyrillic or
-Arabic). Exactly one question, and no link: the Email signature line is exempt, and links are allowed when
+Arabic). Exactly one question, and no link (the LinkedIn connection note states the sender clause, not "I build websites"): the Email signature line is exempt, and links are allowed when
 `link_in_first_message` is on. Banned (whole word): free, no obligation, this week, Lighthouse, SEO, AI,
 automation, couldn't find, don't have a website, rating, review, stars, Dear Sir, hope this finds you,
 hope you're well.
@@ -157,6 +183,7 @@ didn't-load and "site looks fine" leads keep the question. Hand-made Notion page
 their drafts always use the question. Leave it on `question` until website P0 (sample audit, About, review page) is live.
 
 ## Settings (`config.yaml` -> `outreach`)
+`config.yaml` sets `first_offer: question` and `auto_draft_min_tier: B`; every other key keeps its default.
 `link_in_first_message`, `site_link`, `named_references`, `price_from`, `signature`, `examples_path`
 (default `config/outreach.{language}.md`; must contain `{language}`), `first_offer` (`question` / `audit`),
 `auto_draft` (default true: draft step in run/batch/go, `draft-notion` writes without `--yes`),

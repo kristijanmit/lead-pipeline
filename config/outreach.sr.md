@@ -41,11 +41,15 @@ Pozdrav, naišao sam na Vaš profil i deluje odlično i uliva poverenje. Ja sam 
 
 ### ordinacija | stomatolog | stomatološka | zubar | klinika | estetska | dermatolog | dental | clinic
 <!-- NEW -->
-Pozdrav, naišao sam na Vaš profil i svidele su mi se slike pre i posle, lepo se vidi koliko pažnje posvećujete pacijentima. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima kako Vam novi pacijenti najčešće stižu?
+Pozdrav, naišao sam na Vaš profil i vidim da radite implante i fiksne proteze. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?
 
-Pozdrav, naišao sam na Vaš profil i vidim da radite implante, izbeljivanje i fiksne proteze. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima da li Vas pacijenti pronalaze i preko Google-a, kad traže stomatologa u svom kraju, ili uglavnom stižu preko preporuke?
+Pozdrav, naišao sam na Vašu ordinaciju dok sam gledao stomatologe u Zemunu. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?
 
-Pozdrav, naišao sam na Vaš profil i dopada mi se što tretmane objašnjavate kratkim snimcima. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima da li Vam se desi da neko pita za termin u porukama, a da se razgovor izgubi?
+Pozdrav, naišao sam na Vaš profil i sviđa mi se što tretmane objašnjavate kratkim snimcima. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Da li se desi da neko pita za termin u porukama, a da se razgovor izgubi?
+
+Pozdrav, naišao sam na Vaš profil i vidim da radite izbeljivanje i ortodonciju. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Šta se desi kada neko pozove ili piše posle radnog vremena?
+
+Pozdrav, naišao sam na Vaš profil i vidim da radite tretmane lica i laserske tretmane. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Da li Vam klijenti tretmane zakazuju uglavnom telefonom ili i preko poruka?
 
 ### smeštaj | apartman | apartmani | hotel | vila | sobe | stays
 <!-- NEW -->
@@ -69,17 +73,17 @@ Pozdrav, naišao sam na Vaš profil i imate vrhunske slike i snimke radova, a vi
 ## Instagram (DM) with a friendly warning
 The warning comes before the question, only when it is a concrete, checkable problem from the operator's note.
 
-Pozdrav, naišao sam na Vaš profil i svidele su mi se slike Vaših radova. Primetio sam da link u bio-u ne radi. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima da li Vas klijenti pronalaze i preko Google-a, kad traže poliranje ili keramičku zaštitu, ili uglavnom stižu preko Instagrama i preporuke?
+Pozdrav, naišao sam na Vaš profil i vidim da radite implante i fiksne proteze. Primetio sam da link u bio-u ne radi, pa sam hteo da Vas upozorim. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?
 
-Pozdrav, naišao sam na Vaš profil i imate dobre slike radova, vidi se da ste ozbiljni u poslu. Ja sam Kristijan, pravim sajtove za lokalne firme. Slučajno sam primetio da se na Vašem sajtu u naslovu pojavljuje „My WordPress", što se vidi i u Google pretrazi, pa sam hteo da Vas upozorim.
+Pozdrav, naišao sam na Vaš profil i vidim da radite izbeljivanje i ortodonciju. Slučajno sam primetio da se na Vašem sajtu u naslovu pojavljuje „My WordPress", što se vidi i u Google pretrazi, pa sam hteo da Vas upozorim. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Šta se desi kada neko pozove ili piše posle radnog vremena?
 
 ## Instagram (DM) with audit offer
 <!-- NEW. Used only when `outreach.first_offer: audit` is on, which stays OFF until website P0 proof (demo, sample audit,
 About page, /analiza) is live. The offer replaces the question as the last sentence and stays a question. "besplatno" stays
 banned, so the offer is described, not priced. -->
-Pozdrav, naišao sam na Vaš profil i svidele su mi se slike pre i posle. Ja sam Kristijan, pravim sajtove za lokalne firme. Ako želite, mogu da pogledam Vaš sajt i pošaljem jednu stranu sa konkretnim predlozima kako da pacijentima olakšate zakazivanje, da li bi Vam to bilo korisno?
+Pozdrav, naišao sam na Vaš profil i vidim da radite implante i fiksne proteze. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Ako želite, mogu da pogledam Vaš sajt i pošaljem jednu stranu sa predlozima, da li bi Vam to bilo korisno?
 
-Pozdrav, naišao sam na Vaš profil i sviđa mi se kako predstavljate svoje usluge. Ja sam Kristijan, pravim sajtove za lokalne firme. Mogu da pogledam kako klijenti sa telefona dolaze do Vas i pošaljem jednu stranu sa konkretnim predlozima, da li bi Vam to značilo?
+Pozdrav, naišao sam na Vašu ordinaciju dok sam gledao stomatologe u Zemunu. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Mogu da pogledam kako pacijenti sa telefona dolaze do Vas i pošaljem jednu stranu sa predlozima, da li bi Vam to značilo?
 
 ## Facebook
 
@@ -88,7 +92,7 @@ Pozdrav, naišao sam na Vašu stranicu i imate zaista dobre slike i video snimke
 
 ### ordinacija | stomatolog | stomatološka | zubar | klinika | estetska | dermatolog | dental | clinic
 <!-- NEW -->
-Pozdrav, naišao sam na Vašu stranicu i vidim da redovno delite savete o nezi zuba. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima kako Vam novi pacijenti najčešće stižu? Ako ovo čita neko iz tima, molim Vas da prosledite poruku vlasniku.
+Pozdrav, naišao sam na Vašu stranicu i vidim da redovno delite savete o nezi zuba. Ja sam Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka? Ako ovo čita neko iz tima, molim Vas da prosledite poruku vlasniku.
 
 ### generic
 Pozdrav, naišao sam na Vašu stranicu i sviđa mi se kako radite. Ja sam Kristijan, pravim sajtove za lokalne firme, pa me zanima da li Vas klijenti pronalaze i preko Google-a, ili uglavnom stižu preko preporuke? Ako ovo čita neko iz tima, molim Vas da prosledite poruku vlasniku.
@@ -182,7 +186,7 @@ Ovde možete pogledati neke od primera za građevinsku industriju: onixweblab.co
 ### ordinacija | stomatolog | stomatološka | zubar | klinika | estetska | dermatolog | dental | clinic
 Subject: Pitanje o zakazivanju termina
 
-Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. Naišao sam na Vaš profil i svidelo mi se kako predstavljate tretmane i tim. Zanima me kako Vam novi pacijenti najčešće stižu: preko preporuke, Google-a ili društvenih mreža? Pitam jer vidim da mnoge ordinacije termine i dalje zakazuju samo telefonom, pa me zanima kako to izgleda kod Vas.
+Dobar dan, ovde Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Naišao sam na Vaš profil i svidelo mi se kako predstavljate tretmane. Zanima me da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka? Pitam jer vidim da mnoge ordinacije termine i dalje zakazuju samo telefonom, pa me zanima kako to izgleda kod Vas.
 
 Ako Vam ovo nije od interesa, slobodno mi recite i neću Vam više pisati.
 
@@ -198,16 +202,22 @@ Ako Vam ovo nije od interesa, slobodno mi recite i neću Vam više pisati.
 Kristijan, ONIX Web Lab, onixweblab.com
 
 ## SMS / call
-Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. Video sam {biznis}, imate li minut za jedno kratko pitanje o tome kako Vam stižu novi klijenti?
+<!-- Two lines: the minute-ask, then "Ako da:" and the niche question. No praise, no nested question. -->
+Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. Imate li minut za jedno kratko pitanje?
+Ako da: kako Vam novi klijenti najčešće stižu?
 
-<!-- NEW, clinics -->
-Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. Video sam ordinaciju {naziv}, imate li minut za jedno kratko pitanje o tome kako Vam pacijenti zakazuju termine?
+Dobar dan, ovde Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Imate li minut za jedno kratko pitanje?
+Ako da: da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?
+
+Dobar dan, ovde Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Imate li minut za jedno kratko pitanje?
+Ako da: da li Vam klijenti tretmane zakazuju uglavnom telefonom ili i preko poruka?
 
 ## Questions by business type
 <!-- v2: generic list. If the run's niche (created in `go`) has its own question, the drafter uses that first. -->
 Pick one, adapt it to the business, never copy one trade's wording to another.
 - Open: "kako Vam novi klijenti najčešće stižu?" (ordinacije: "pacijenti")
 - Google (strongest for services people search for): "da li Vas klijenti pronalaze i preko Google-a, kad traže {konkretna usluga}, ili uglavnom stižu preko preporuke?"
+- Booking (dental): "da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?"; (aesthetic): "da li Vam klijenti tretmane zakazuju uglavnom telefonom ili i preko poruka?"
 - Messages and terms: "da li Vam se desi da neko pita za cenu ili termin u porukama, a da se razgovor izgubi?"
 - After hours (from the validation script): "šta se desi kada neko pozove ili piše posle radnog vremena?"
 - Already has a site: "da li Vam sajt trenutno donosi nove klijente ili uglavnom stižu preko preporuke?"
