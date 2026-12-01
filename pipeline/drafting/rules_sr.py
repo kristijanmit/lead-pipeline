@@ -47,14 +47,38 @@ def _reviews_rule(lead: Lead, review_strong: int | None) -> str:
         "to cite. Use photos or work from the operator's note or the profile facts for the observation, or leave it out."
     )
 
+# city (lowercase, also unaccented and English spellings) -> locative after "u"; the model gets the
+# form instead of declining the city itself
+LOCATIVE = {
+    "beograd": "Beogradu", "belgrade": "Beogradu", "novi sad": "Novom Sadu", "niš": "Nišu", "nis": "Nišu",
+    "zemun": "Zemunu", "novi beograd": "Novom Beogradu", "zvezdara": "Zvezdari", "vračar": "Vračaru",
+    "vracar": "Vračaru", "kragujevac": "Kragujevcu", "subotica": "Subotici", "šabac": "Šapcu",
+    "sabac": "Šapcu", "čačak": "Čačku", "cacak": "Čačku", "pančevo": "Pančevu", "pancevo": "Pančevu",
+    "kraljevo": "Kraljevu", "zrenjanin": "Zrenjaninu", "smederevo": "Smederevu", "valjevo": "Valjevu",
+}
+
+
+def locative(city: str) -> str:
+    """The locative form of a known city ("Beograd" -> "Beogradu"), "" when it is not in the table.
+    Only the part before a comma counts ("Beograd, Srbija")."""
+    return LOCATIVE.get(city.split(",")[0].strip().lower(), "")
+
+
 def _praise_rule(lead: Lead, niche: str) -> str:
     """The one praise / reason-for-writing rule for every non-Viber channel."""
-    city = f' u {lead.location}' if lead.location else " u [grad]"
-    opener = (
-        f'"naišao sam na Vašu ordinaciju dok sam gledao {niche}{city}" (adapt the noun to the business: '
-        "ordinaciju, salon, servis...; decline the city into the locative case; if unsure of the form, "
-        "rephrase without the city)"
-    )
+    loc = locative(lead.location or "")
+    if loc:
+        opener = (
+            f'"naišao sam na Vašu ordinaciju dok sam gledao {niche} u {loc}" (adapt the noun to the business: '
+            f"ordinaciju, salon, servis...). Location (locative): {loc}; use exactly this form."
+        )
+    else:
+        city = f" u {lead.location}" if lead.location else " u [grad]"
+        opener = (
+            f'"naišao sam na Vašu ordinaciju dok sam gledao {niche}{city}" (adapt the noun to the business: '
+            "ordinaciju, salon, servis...; decline the city into the locative case; if unsure of the form, "
+            "rephrase without the city)"
+        )
     if lead.sm_audit:
         return (
             "Praise only what the operator's note says. The operator's note is first-hand and trusted: base the "

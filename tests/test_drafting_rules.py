@@ -489,3 +489,27 @@ def test_shipped_config_yaml_loads_with_the_outreach_block():
     assert config["outreach"]["first_offer"] == "question"
     assert config["outreach"]["auto_draft_min_tier"] == "B"
     assert config["outreach"]["auto_draft"] is True  # the other keys keep their defaults
+
+
+# --- Serbian locative table ----------------------------------------------------------
+
+@pytest.mark.parametrize("city,form", [
+    ("Beograd", "Beogradu"), ("beograd", "Beogradu"), ("Belgrade", "Beogradu"), ("Novi Sad", "Novom Sadu"),
+    ("Niš", "Nišu"), ("Zemun", "Zemunu"), ("Novi Beograd", "Novom Beogradu"), ("Zvezdara", "Zvezdari"),
+    ("Vračar", "Vračaru"), ("Kragujevac", "Kragujevcu"), ("Subotica", "Subotici"), ("Šabac", "Šapcu"),
+    ("Čačak", "Čačku"), ("Pančevo", "Pančevu"), ("Kraljevo", "Kraljevu"), ("Zrenjanin", "Zrenjaninu"),
+    ("Smederevo", "Smederevu"), ("Valjevo", "Valjevu"), ("Beograd, Srbija", "Beogradu"),
+])
+def test_locative_table(city, form):
+    assert rules_sr.locative(city) == form
+
+
+def test_prompt_passes_the_locative_for_known_cities_and_keeps_the_fallback_for_unknown_ones():
+    known = _lead(language="sr", market="serbia", niche_label="stomatološke ordinacije", location="Beograd")
+    p = drafter.build_prompt(known, "Instagram", _outreach(), 0, "")
+    assert "Location (locative): Beogradu" in p and "stomatološke ordinacije u Beogradu" in p
+    unknown = _lead(language="sr", market="serbia", niche_label="stomatološke ordinacije", location="Loznica")
+    q = drafter.build_prompt(unknown, "Instagram", _outreach(), 0, "")
+    assert "Location (locative)" not in q and "rephrase without the city" in q
+    none = _lead(language="sr", market="serbia", niche_label="stomatološke ordinacije")
+    assert "rephrase without the city" in drafter.build_prompt(none, "Instagram", _outreach(), 0, "")
