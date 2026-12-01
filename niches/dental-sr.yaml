@@ -15,5 +15,5 @@ accepted_categories:
   - Dental clinic
   - Cosmetic dentist
   - Orthodontist
-question: "kako Vam pacijenti najčešće zakazuju termine?"
+question: "da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?"
 sender_line: "sređujem ordinacijama put od Google pretrage do zakazanog termina"

@@ -1,5 +1,7 @@
 """v2 step 1: market presets, niche definitions, and the config keys they replace."""
 
+from pathlib import Path
+
 import pytest
 import yaml
 
@@ -143,3 +145,14 @@ def test_niche_sender_line_must_be_a_string():
 def test_old_manifest_niche_without_sender_line_loads():
     data = {k: v for k, v in Niche.from_dict(NICHE).to_dict().items() if k != "sender_line"}
     assert Niche.from_dict(data).sender_line == ""
+
+
+def test_shipped_niche_files_load_with_their_question_and_sender_line():
+    root = Path(__file__).resolve().parent.parent / "niches"
+    dental = load_niche_file(root / "dental-sr.yaml")
+    aesthetic = load_niche_file(root / "aesthetic-sr.yaml")
+    uae = load_niche_file(root / "dental-uae.yaml")
+    assert dental.question == "da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?"
+    assert aesthetic.question == "da li Vam klijenti tretmane zakazuju uglavnom telefonom ili i preko poruka?"
+    assert dental.sender_line == aesthetic.sender_line == "sređujem ordinacijama put od Google pretrage do zakazanog termina"
+    assert uae.sender_line.startswith("I fix the path") and uae.phrase == "dental clinics"
