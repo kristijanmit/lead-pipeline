@@ -57,6 +57,8 @@ class Rules:
     # anything added (a service, "online zakazivanje", "booking") is rejected
     sender_lines: dict[str, tuple[str, ...]] = field(default_factory=dict)
     max_questions: int | None = None  # None = not checked
+    # channel -> its own limit (a call script asks for a minute, then the niche question)
+    max_questions_by_channel: dict[str, int] = field(default_factory=dict)
     no_links: bool = False  # reject URLs/domains (Email's signature line is exempt)
     link_allowed_channels: tuple[str, ...] = ()  # channels whose format carries a link line (sr Viber)
     # case-sensitive regex for forms that must be capitalized (sr "vaš", "vam"); "" = not checked
@@ -148,8 +150,9 @@ def validate_message(
     questions = text.count("?")
     if channel != "Call" and not questions:
         problems.append("must contain one question")
-    if rules.max_questions is not None and questions > rules.max_questions:
-        problems.append(f"contains {questions} questions, only {rules.max_questions} allowed")
+    max_questions = rules.max_questions_by_channel.get(channel, rules.max_questions)
+    if max_questions is not None and questions > max_questions:
+        problems.append(f"contains {questions} questions, only {max_questions} allowed")
     if rules.no_links and not allow_link and channel not in rules.link_allowed_channels:
         checked = text
         if channel == "Email":  # the signature (last line) carries the studio domain

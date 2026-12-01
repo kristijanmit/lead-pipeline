@@ -513,3 +513,13 @@ def test_prompt_passes_the_locative_for_known_cities_and_keeps_the_fallback_for_
     assert "Location (locative)" not in q and "rephrase without the city" in q
     none = _lead(language="sr", market="serbia", niche_label="stomatološke ordinacije")
     assert "rephrase without the city" in drafter.build_prompt(none, "Instagram", _outreach(), 0, "")
+
+
+def test_call_prompt_is_the_two_line_script_without_praise():
+    niche = _niche(sender_line=CLAUSE_SR, question="da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?")
+    lead = _lead(language="sr", market="serbia", niche_label="stomatološke ordinacije", location="Beograd")
+    p = drafter.build_prompt(lead, "Call", _outreach(), 0, "", niche=niche)
+    assert "exactly two lines" in p and '"Ako da: "' in p and f"Dobar dan, ovde Kristijan, {CLAUSE_SR}." in p
+    assert "never nest a question" in p and "There is no operator's note" not in p
+    en = drafter.build_prompt(_lead(), "Call", _outreach(), 0, "", niche=_niche(sender_line=CLAUSE_EN))
+    assert '"If yes: "' in en and f"Hello, this is Kristijan, {CLAUSE_EN}." in en

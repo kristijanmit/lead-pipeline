@@ -149,6 +149,20 @@ def _viber_rules(lead: Lead, niche: str, review_strong: int | None = None) -> li
 
 
 
+def _call_rules(who: str, sender_rule: str, question_rule: str) -> list[str]:
+    """Call script: two lines, the minute-ask and then the niche question, never nested."""
+    return [
+        'Format: a call script of exactly two lines. Line 1: "Dobar dan, ovde Kristijan, ' + who + '. Imate li '
+        'minut za jedno kratko pitanje?" Line 2: "Ako da: " followed by the question. Nothing else: no praise, '
+        "no reason for writing, no business name, no closing.",
+        sender_rule,
+        question_rule + ' Put it after "Ako da:" as one plain question; never nest a question inside another.',
+        'Serbian, Latin script with diacritics. Polite "Vi" form, always capitalized: Vaš, Vam, Vas. No emoji, '
+        "no exclamation marks, no price, no link. Never mention Google ratings or reviews, Lighthouse numbers, "
+        "or that their site is missing or bad.",
+    ]
+
+
 def prompt_rules(
     lead: Lead, channel: str, outreach: dict, niche: str, question_rule: str, offer: str,
     review_strong: int | None = None, sender_line: str = "",
@@ -180,6 +194,8 @@ def prompt_rules(
         )
         sender_rule = _SENDER_RULE.format(line=SENDER) + ' Never "pravim i unapređujem".'
         who = SENDER
+    if channel == "Call":
+        return _call_rules(who, sender_rule, question_rule)
     rules = [
         structure,
         f'Greeting: "{greeting}". ' + sender_rule,
@@ -206,11 +222,6 @@ def prompt_rules(
             'words, a one-line opt-out ("Ako Vam ovo nije od interesa, slobodno mi recite i neću Vam više '
             f'pisati."), then the signature "{outreach["signature"]}".'
         )
-    elif channel == "Call":
-        rules.append(
-            f'Format: a short call script: "Dobar dan, ovde Kristijan, {who}. '
-            'Video sam [firma], imate li minut za jedno kratko pitanje o tome kako Vam stižu novi klijenti?"'
-        )
     elif channel == "Facebook":
         rules.append('Facebook posts reach a page admin: after the question add a short line asking to pass the message to the owner if someone else reads it.')
     return rules
@@ -236,6 +247,7 @@ RULES = Rules(
     vi_re=r"\b(?:vaš|vaša|vaše|vašu|vašem|vašeg|vaši|vaših|vam|vas)\b",
     vi_problem="use capitalized Vi forms (Vaš, Vam, Vas)",
     vi_exempt=(VIBER,),
+    max_questions_by_channel={"Call": 2},  # "Imate li minut…?" + "Ako da: <question>?"
     prompt_rules=prompt_rules,
     connection_note_rule=(
         'Connection note: one or two sentences, max 300 characters, starts with "Pozdrav", says where you '

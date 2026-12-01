@@ -138,6 +138,15 @@ Common to both languages:
   EHR, EMR, karton pacijenta, elektronski karton, medicinska dokumentacija, evidencija pacijenata…) is matched as
   whole words, in both languages and on every channel.
 
+**Call** is a two-line script: line 1 "Dobar dan, ovde Kristijan, <sender clause>. Imate li minut za jedno kratko pitanje?"
+(en "Hello, this is Kristijan, <clause>. Do you have a minute for one quick question?"), line 2 "Ako da: <niche question>" (en
+"If yes: …"). No praise, no reason for writing, nothing nested. It is the one channel allowed two questions.
+
+**Locative** (sr): `rules_sr.LOCATIVE` maps known cities (Beograd, Novi Sad, Niš, Zemun, Novi Beograd, Zvezdara, Vračar,
+Kragujevac, Subotica, Šabac, Čačak, Pančevo, Kraljevo, Zrenjanin, Smederevo, Valjevo, also lowercase and "Belgrade") to
+the form after "u"; the prompt gets "Location (locative): Beogradu". An unknown city keeps the "rephrase without the
+city" rule. Serbian Viber still writes the city as stored.
+
 Serbian (`sr`): Latin script with diacritics, capitalized "Vi" form. The validator also rejects: more than one
 question, lowercase vaš / vaša / vaše / vašu / vašem / vašeg / vaši / vaših / vam / vas ("use capitalized Vi forms"),
 and any link or domain (Email's signature line exempt). Viber/Whatsapp is exempt from the last two (its format is

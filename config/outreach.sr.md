@@ -202,10 +202,15 @@ Ako Vam ovo nije od interesa, slobodno mi recite i neću Vam više pisati.
 Kristijan, ONIX Web Lab, onixweblab.com
 
 ## SMS / call
-Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. Video sam {biznis}, imate li minut za jedno kratko pitanje o tome kako Vam stižu novi klijenti?
+<!-- Two lines: the minute-ask, then "Ako da:" and the niche question. No praise, no nested question. -->
+Dobar dan, ovde Kristijan, pravim sajtove za lokalne firme. Imate li minut za jedno kratko pitanje?
+Ako da: kako Vam novi klijenti najčešće stižu?
 
-<!-- NEW, clinics -->
-Dobar dan, ovde Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Video sam ordinaciju {naziv}, imate li minut za jedno kratko pitanje o tome kako Vam pacijenti zakazuju termine?
+Dobar dan, ovde Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Imate li minut za jedno kratko pitanje?
+Ako da: da li Vam pacijenti zakazuju uglavnom telefonom ili i preko poruka?
+
+Dobar dan, ovde Kristijan, sređujem ordinacijama put od Google pretrage do zakazanog termina. Imate li minut za jedno kratko pitanje?
+Ako da: da li Vam klijenti tretmane zakazuju uglavnom telefonom ili i preko poruka?
 
 ## Questions by business type
 <!-- v2: generic list. If the run's niche (created in `go`) has its own question, the drafter uses that first. -->

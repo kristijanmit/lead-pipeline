@@ -94,10 +94,13 @@ Hi, it's Kristijan from ONIX Web Lab, we spoke on Instagram. As promised, here's
 Hi, it's Kristijan, following up on our LinkedIn chat. I've put together the one-page note for {clinic_name}, shall I send it here or by email?
 
 ## Call
-<!-- After a reply only: never a first touch in the UAE (`first_touch_excluded`). -->
-Hello, this is Kristijan, I build websites for local businesses. I came across {business_name}, do you have a minute for one quick question about how new clients find you?
+<!-- After a reply only: never a first touch in the UAE (`first_touch_excluded`). Two lines: the minute-ask, then
+"If yes:" and the niche question. No praise, no nested question. -->
+Hello, this is Kristijan, I build websites for local businesses. Do you have a minute for one quick question?
+If yes: how do new clients usually find you?
 
-Hello, this is Kristijan, I fix the path from Google search to a booked appointment for clinics. I came across {clinic_name}, do you have a minute for one quick question about how patients book appointments with you?
+Hello, this is Kristijan, I fix the path from Google search to a booked appointment for clinics. Do you have a minute for one quick question?
+If yes: do most patients book by WhatsApp, by phone, or through your website?
 
 ## Questions by business type
 <!-- If the run's niche (created in `go`) has its own question, the drafter uses that first. -->

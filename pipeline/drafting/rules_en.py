@@ -50,6 +50,20 @@ def _praise_rule(lead: Lead, niche: str) -> str:
     )
 
 
+def _call_rules(who: str, sender_rule: str, question_rule: str) -> list[str]:
+    """Call script: two lines, the minute-ask and then the niche question, never nested."""
+    return [
+        'Format: a call script of exactly two lines. Line 1: "Hello, this is Kristijan, ' + who + '. Do you '
+        'have a minute for one quick question?" Line 2: "If yes: " followed by the question. Nothing else: no '
+        "praise, no reason for writing, no business name, no closing.",
+        sender_rule,
+        question_rule + ' Put it after "If yes:" as one plain question; never nest a question inside another.',
+        "Plain international English, Latin script only. No emoji, no exclamation marks, no price, no link. "
+        'Never use the words "free", "AI", "automation" or "SEO". Never mention ratings, reviews, Lighthouse '
+        "numbers, or that their site is missing or bad.",
+    ]
+
+
 def prompt_rules(
     lead: Lead, channel: str, outreach: dict, niche: str, question_rule: str, offer: str,
     review_strong: int | None = None,  # unused: no English format cites reviews
@@ -81,6 +95,8 @@ def prompt_rules(
             'clinic). Never add services to it (no "and booking systems", "and automation" or anything else).'
         )
         who = SENDER
+    if channel == "Call":
+        return _call_rules(who, sender_rule, question_rule)
     rules = [
         structure,
         'Greeting: "Hi" for a DM, "Hello" for Email and Call. Never "Dear Sir/Madam", "Hope you\'re well" or '
@@ -108,11 +124,6 @@ def prompt_rules(
             'a one-line opt-out ("If this isn\'t relevant, just let me know and I won\'t write again."), then the '
             f'signature "{outreach["signature"]}" as the last line.'
         )
-    elif channel == "Call":
-        rules.append(
-            f'Format: a short call script: "Hello, this is Kristijan, {who}. '
-            'I came across [business], do you have a minute for one quick question about how new clients find you?"'
-        )
     elif channel == "Facebook":
         rules.append(
             "Facebook posts reach a page admin: after the question add a short line asking to pass the message "
@@ -136,6 +147,7 @@ RULES = Rules(
     script_problem="contains Cyrillic or Arabic script; use Latin script only",
     greetings={"": "Hi", "Email": "Hello", "Call": "Hello"},
     max_questions=1,
+    max_questions_by_channel={"Call": 2},  # "Do you have a minute…?" + "If yes: <question>?"
     no_links=True,
     sender_lines={"": (SENDER, SENDER_CLINIC)},
     prompt_rules=prompt_rules,
