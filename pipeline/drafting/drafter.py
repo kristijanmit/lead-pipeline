@@ -227,18 +227,10 @@ def build_prompt(
         review_strong=market.review_strong if market else None,
         sender_line=niche.sender_line if niche else "",
     )
-    if lead.sm_audit:
-        rules_list.append(
-            "The operator's note is first-hand and trusted: base the praise on it, and do not mention "
-            "that a note or audit exists."
-        )
-    else:
-        rules_list.append(
-            "There is no operator's note: take the one praise point from the profile facts (pick the most "
-            "concrete one: a service, a specialty, a description in their own words) and name that fact in "
-            f'verify_note. If no fact gives anything concrete, use the plain "{rules.plain_praise}" and put '
-            f'"{NO_DETAIL_NOTE}" in verify_note. Never invent a detail the facts do not state.'
-        )
+    # the praise / reason-for-writing rule is stated once, by the language's rule set; Viber has its own
+    # format and rules, only the verify_note marker is added here
+    if channel == "Viber/Whatsapp" and not lead.sm_audit:
+        rules_list.append(f'If you fall back to the plain wording from the references, put "{NO_DETAIL_NOTE}" in verify_note.')
     link = (niche.landing_url if niche and niche.landing_url else "") or outreach["site_link"]
     if channel == "Viber/Whatsapp":
         pass  # the Viber rules already say which link, if any, to use

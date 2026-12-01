@@ -66,7 +66,6 @@ class Rules:
     # (lead, channel, outreach, niche_phrase, question_rule, offer, review_strong=, sender_line=) -> rules
     prompt_rules: Callable[..., list[str]] = field(default=lambda *a: [])
     connection_note_rule: str = ""
-    plain_praise: str = ""
 
     def greeting(self, channel: str) -> str:
         return self.greetings.get(channel, self.greetings[""])

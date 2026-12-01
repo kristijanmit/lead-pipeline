@@ -16,7 +16,7 @@ SYSTEM = (
     "Output only the requested fields."
 )
 
-PLAIN_PRAISE = "sviđa mi se kako radite"
+NO_DETAIL_NOTE = "no concrete detail found"  # verify_note marker; drafter.NO_DETAIL_NOTE is the same text
 
 # (label, regex): substrings as before step 7 ("zvezdic", "recenzij" are stems)
 BANNED = (
@@ -46,6 +46,29 @@ def _reviews_rule(lead: Lead, review_strong: int | None) -> str:
         ' Do NOT mention Google ratings or reviews at all (no "dosta ocena", no "dobre ocene"): there are too few '
         "to cite. Use photos or work from the operator's note or the profile facts for the observation, or leave it out."
     )
+
+def _praise_rule(lead: Lead, niche: str) -> str:
+    """The one praise / reason-for-writing rule for every non-Viber channel."""
+    city = f' u {lead.location}' if lead.location else " u [grad]"
+    opener = (
+        f'"naišao sam na Vašu ordinaciju dok sam gledao {niche}{city}" (adapt the noun to the business: '
+        "ordinaciju, salon, servis...; decline the city into the locative case; if unsure of the form, "
+        "rephrase without the city)"
+    )
+    if lead.sm_audit:
+        return (
+            "Praise only what the operator's note says. The operator's note is first-hand and trusted: base the "
+            "praise on it, do not mention that a note or audit exists. The operator's own wording sets the "
+            'strength: "dobre slike" stays "dobre". Never invent details.'
+        )
+    return (
+        "There is no operator's note: take the one praise point from the profile facts (pick the most "
+        "concrete one: a service, a specialty, a description in their own words, a slogan) and name that fact in "
+        "verify_note. If no fact gives anything concrete, do NOT use a generic compliment; open with a truthful "
+        f"reason for writing instead: {opener}, and put \"{NO_DETAIL_NOTE}\" in verify_note. Never invent a "
+        "detail the facts do not state."
+    )
+
 
 def _viber_redesign_rules(lead: Lead, reviews: str) -> list[str]:
     """Viber/WhatsApp for a lead that already has a site: found while searching
@@ -142,11 +165,7 @@ def prompt_rules(
         'Serbian, Latin script with diacritics (even if the company name is Cyrillic). Polite "Vi" form, '
         'always capitalized: Vaš, Vam, Vas, Vaši. Avoid "Vam" and "Vas" in the same sentence '
         '("kako Vam novi klijenti najčešće stižu?" or "kako novi klijenti najčešće dolaze do Vas?").',
-        "Praise only what the operator's note (first) or the profile facts say (photos, videos, before/after, experience, a "
-        "concrete service, a slogan). The operator's own wording sets the strength: \"dobre slike\" stays "
-        f'"dobre". If there is no note and nothing concrete, use the plain "{PLAIN_PRAISE}" and put '
-        '"no concrete detail found" in verify_note. If the profile looks weak, praise the service '
-        "from the profile facts or leave the praise out. Never invent details.",
+        _praise_rule(lead, niche),
         "Never mention the Google rating or review count. Never write that you could not find their site or "
         "that they have none; a gap in the website is surfaced only through the question. Never criticize the "
         "design, speed or age of an existing site. Never mention Lighthouse numbers or audit scores.",
@@ -198,5 +217,4 @@ RULES = Rules(
         'Connection note: one or two sentences, max 300 characters, starts with "Pozdrav", says where you '
         "found the business and that you make websites for local firms, no pitch, no question needed."
     ),
-    plain_praise=PLAIN_PRAISE,
 )
