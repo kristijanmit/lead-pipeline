@@ -215,6 +215,7 @@ RULES = Rules(
     prompt_rules=prompt_rules,
     connection_note_rule=(
         'Connection note: one or two sentences, max 300 characters, starts with "Pozdrav", says where you '
-        "found the business and that you make websites for local firms, no pitch, no question needed."
+        "found the business and gives the sender sentence (\"Ja sam Kristijan, <what you do>\"), no pitch, "
+        "no question needed."
     ),
 )

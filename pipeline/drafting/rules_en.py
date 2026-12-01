@@ -141,7 +141,7 @@ RULES = Rules(
     prompt_rules=prompt_rules,
     connection_note_rule=(
         'Connection note: one or two sentences, max 300 characters, starts with "Hi", says where you came '
-        "across the business and that you build websites for local businesses (or clinics), would be glad to "
-        "connect. No pitch, no question needed. You don't know the person's name: never write a placeholder."
+        "across the business and gives the sender sentence (\"I'm Kristijan, <what you do>\"; never \"I build "
+        "websites\" when the niche has its own sender line), would be glad to connect. No pitch, no question needed. You don't know the person's name: never write a placeholder."
     ),
 )
