@@ -1,0 +1,18 @@
+# Dental clinics, Serbia. Use: run --source maps --market serbia --niche-file niches/dental-sr.yaml --location Beograd
+# Campaign naming (from Dec 22): sr-dental-wN.
+# accepted_categories are Google Maps categories in English (markets use maps_language: en).
+# A lead whose Maps category is not on this list is gated out as a niche mismatch.
+name: dental
+search_terms:
+  - stomatolog
+  - stomatološka ordinacija
+  - dental clinic
+phrase: stomatološke ordinacije
+osm_tags:
+  - dentist
+accepted_categories:
+  - Dentist
+  - Dental clinic
+  - Cosmetic dentist
+  - Orthodontist
+question: "kako Vam pacijenti najčešće zakazuju termine?"
